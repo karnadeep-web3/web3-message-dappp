@@ -1,0 +1,24 @@
+{
+  "name": "web3-projects",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@types/node": "^22.19.3",
+    "ethers": "^5.8.0",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^2.22.3",
+    "typescript": "~5.8.0",
+    "viem": "^2.43.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}

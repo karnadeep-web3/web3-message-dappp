@@ -1,0 +1,6 @@
+Network: Sepolia
+Contract Name: HelloWeb3
+Contract Address: 0xFE0A2C4Eb988738F15519a458952A2b134de3449
+Function: greet()
+Result: Hello, Web3!
+
