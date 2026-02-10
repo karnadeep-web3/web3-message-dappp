@@ -1,7 +1,10 @@
 const hre = require("hardhat");
 
 async function main() {
-  const CONTRACT_ADDRESS = "0xd87506B52f0a0d2E44C76e486abe3B926A505c45";
+const CONTRACT_ADDRESS = ethers.getAddress(
+  "0x3647cba47e0a81c2b87479a8ebe7b5a720d9858"
+);
+
 
   const HelloWeb3 = await hre.ethers.getContractAt(
     "HelloWeb3",

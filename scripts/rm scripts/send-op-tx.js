@@ -1,0 +1,21 @@
+const hre = require("hardhat");
+
+async function main() {
+  const [signer] = await hre.ethers.getSigners();
+
+  console.log("Sender address:", signer.address);
+
+  const tx = await signer.sendTransaction({
+    to: signer.address,
+    value: hre.ethers.utils.parseUnits("1", "wei"),
+  });
+
+  console.log("Tx hash:", tx.hash);
+  await tx.wait();
+  console.log("Transaction confirmed");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

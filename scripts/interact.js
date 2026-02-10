@@ -1,21 +1,27 @@
 const hre = require("hardhat");
 
 async function main() {
-  const contractAddress = "0xFE0A2C4Eb988738F15519a458952A2b134de3449";
+  const CONTRACT_ADDRESS = "0xfB2374606c3f4fE654576e3b39dE36a03F085Df3";
 
-  const HelloWeb3 = await hre.ethers.getContractAt(
-    "HelloWeb3",
-    contractAddress
-  );
+  const MessageStorage = await hre.ethers.getContractFactory("MessageStorage");
+  const contract = MessageStorage.attach(CONTRACT_ADDRESS);
 
-  const message = await HelloWeb3.greet();
-  console.log("Greeting from contract:", message);
+  // Read message
+  const currentMessage = await contract.getMessage();
+  console.log("Current message:", currentMessage);
+
+  // Update message
+  const tx = await contract.setMessage("Message updated from Hardhat");
+  await tx.wait();
+
+  console.log("Message updated");
+
+  // Read again
+  const updatedMessage = await contract.getMessage();
+  console.log("Updated message:", updatedMessage);
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((error) => {
-    console.error(error);
-    process.exit(1);
-  });
-
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

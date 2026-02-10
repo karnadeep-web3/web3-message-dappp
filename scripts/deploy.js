@@ -1,16 +1,17 @@
 const hre = require("hardhat");
 
 async function main() {
-  const HelloWeb3 = await hre.ethers.getContractFactory("HelloWeb3");
-  const hello = await HelloWeb3.deploy("Hello, Web3!");
-;
+  const MessageStorage = await hre.ethers.getContractFactory("MessageStorage");
 
-  await hello.deployed();
+  const contract = await MessageStorage.deploy("Hello Web3");
 
-  console.log("HelloWeb3 deployed to:", hello.address);
+  await contract.deployed();
+
+  console.log("MessageStorage deployed to:", contract.address);
 }
 
 main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+
